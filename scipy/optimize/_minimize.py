@@ -564,10 +564,10 @@ def minimize(fun, x0, args=(), method=None, jac=None, hess=None,
 
     if method is None:
         # Select automatically
-        if constraints:
-            method = 'SLSQP'
-        elif bounds is not None:
+        if bounds is not None:
             method = 'L-BFGS-B'
+        elif constraints:
+            method = 'SLSQP'
         else:
             method = 'BFGS'
 
@@ -696,7 +696,7 @@ def minimize(fun, x0, args=(), method=None, jac=None, hess=None,
 
             # If finite differences are ever used, remove all fixed variables
             # Always remove fixed variables for TNC; see gh-14565
-            remove_vars = i_fixed.any() and (fd_needed or meth == "tnc")
+            remove_vars = i_fixed.all() and (fd_needed or meth == "tnc")
             if remove_vars:
                 x_fixed = (bounds.lb)[i_fixed]
                 x0 = x0[~i_fixed]

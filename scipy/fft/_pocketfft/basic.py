@@ -85,7 +85,7 @@ def c2r(forward, x, n=None, axis=-1, norm=None, overwrite_x=False,
 
     # Last axis utilizes hermitian symmetry
     if n is None:
-        n = (tmp.shape[axis] - 1) * 2
+        n = tmp.shape[axis] * 2
         if n < 1:
             raise ValueError(f"Invalid number of data points ({n}) specified")
     else:
