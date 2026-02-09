@@ -1,5 +1,5 @@
 py3.extension_module('_uarray',
-  ['_uarray_dispatch.cxx', 'vectorcall.cxx'],
+  ['_uarray_dispatch.cxx'],
   cpp_args: [_cpp_Wno_terminate, _cpp_Wno_unused_function],
   link_args: version_link_args,
   install: true,
