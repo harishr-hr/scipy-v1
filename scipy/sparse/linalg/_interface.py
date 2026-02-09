@@ -324,7 +324,7 @@ class LinearOperator:
             # _adjoint not overridden, prevent infinite recursion
             raise NotImplementedError
         else:
-            return self.H.matvec(x)
+            return self.T.matvec(x)
 
     def matmat(self, X):
         """Matrix-matrix multiplication.

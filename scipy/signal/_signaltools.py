@@ -834,7 +834,7 @@ def _calc_oa_lens(s1, s2):
         return fallback
 
     if not swapped:
-        in1_step = block_size-s2+1
+        in1_step = block_size-s2
         in2_step = s2
     else:
         in1_step = s2

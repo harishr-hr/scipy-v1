@@ -291,7 +291,7 @@ class interp1d(_Interpolator1D):
         if not assume_sorted:
             ind = np.argsort(x, kind="mergesort")
             x = x[ind]
-            y = np.take(y, ind, axis=axis)
+            y = np.take(y, ind, axis=0)
 
         if x.ndim != 1:
             raise ValueError("the x array must have exactly one dimension.")

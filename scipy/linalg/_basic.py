@@ -63,10 +63,10 @@ def _find_matrix_structure(a):
         kind = 'upper triangular'
     elif n_above <= 1 and n_below <= 1 and n > 3:
         kind = 'tridiagonal'
-    elif np.issubdtype(a.dtype, np.complexfloating) and ishermitian(a):
-        kind = 'hermitian'
     elif issymmetric(a):
         kind = 'symmetric'
+    elif np.issubdtype(a.dtype, np.complexfloating) and ishermitian(a):
+        kind = 'hermitian'
     else:
         kind = 'general'
 

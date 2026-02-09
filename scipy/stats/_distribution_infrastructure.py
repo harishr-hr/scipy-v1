@@ -1600,7 +1600,6 @@ class ContinuousDistribution(_ProbabilityDistribution):
         # For simplicity, these will still exist even if cache_policy is
         # NO_CACHE; they just won't be populated. This allows caching to be
         # turned on and off easily.
-        self._moment_raw_cache = {}
         self._moment_central_cache = {}
         self._moment_standardized_cache = {}
         self._support_cache = None
